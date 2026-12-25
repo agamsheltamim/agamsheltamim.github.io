@@ -38,7 +38,7 @@
     function put(m, X, Y, g, d) { m.forEach(function (r, y) { for (var i = 0; i < r.length; i++) if (r[i] !== '.') add(X + i, Y + y, r[i], g, d); }); }
     function add(X, Y, c, g, d) { if (X < 0 || X >= cols) return; list.push([X, Y, c, g + (1 - X / cols) * d + ((X * 7 + Y * 13) % 11) / 11 * .012]); }
     function build() {
-      var w = box.clientWidth, h = Math.max(420, (W.innerHeight || 800) - (w < 700 ? 130 : 120)); if (!w || w === ow) return; ow = w; list = [];
+      var w = box.clientWidth, h = Math.max(420, Math.min(W.innerHeight || 800, 1600) - (w < 700 ? 130 : 120)); if (!w || w === ow) return; ow = w; list = [];
       var ph = w < 700, L = ph ? ['הטעם', 'שלא', 'תשכחו'] : ['הטעם שלא', 'תשכחו'], tall = ph ? 112 : 88; cols = ph ? 80 : 164; cell = Math.min(w / cols, h / tall); if (!ph && w / cell > cols) cols = Math.floor(w / cell); if (cols % 2) cols--;
       var t = mk(cols, 60), q = t.getContext('2d', { willReadFrequently: true }), F = '"Bona Nova",David,serif', fs = 40; q.font = '700 40px ' + F;
       var mw = Math.max.apply(null, L.map(function (s) { return q.measureText(s).width; })); fs = Math.min(40 * (Math.min(cols, ph ? 80 : 164) * (ph ? .84 : .74)) / mw, ph ? 32 : 40);

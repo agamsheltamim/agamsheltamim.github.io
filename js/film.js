@@ -65,7 +65,7 @@
   measure(); sync(); tone();
   if (!R.classList.contains('cine')) return;
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); flat(); });
-  var s = D.createElement('script'); s.src = 'js/studio.js?v=41'; s.onerror = flat; s.onload = function () {
+  var s = D.createElement('script'); s.src = 'js/studio.js?v=42'; s.onerror = flat; s.onload = function () {
     W.__studio({ canvas: cv, D: innerWidth < innerHeight * .8 ? 7.4 : 11, hi: innerWidth > 860 && (navigator.deviceMemory || 8) >= 4 }).then(function (x) { X = x; W.__studioReady = true; playing = !still() && W.scrollY < 40 && !D.hidden; X.S.intro = playing ? 0 : 1; X.S.light = playing ? .02 : 1; if (still()) X.S.s = at(W.scrollY); size(); X.S.s = X.S.tgt; cv.style.opacity = 1; pick(); kick(); if (W.ScrollTrigger) ScrollTrigger.update(); }).catch(function (e) { if (W.console) console.error(e); flat(); });
   }; D.body.appendChild(s);
 })();

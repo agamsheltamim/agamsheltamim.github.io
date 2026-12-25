@@ -176,7 +176,7 @@ fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}legend{padding:0;font:70
 .a11y-contrast :is(.film,.shot,.oli,.how,.faq,.order,.ft,.sewbox){background-image:none!important;background-color:#000!important;color:#fff}.a11y-contrast .sewbox{background-color:#fff!important}.a11y-contrast .faq .g>div:last-child{background:#000}
 /* no 3D (old browser) or high contrast: the same shots as plain coloured cloths */
 html:not(.cine) .shot,.a11y-contrast .shot{min-height:0;padding-block:130px 60px}
-html:not(.cine) .s0{background:var(--lake) url(../assets/img/hero.webp) 50% 30%/cover;min-height:100vh!important}
+html:not(.cine) .s0{background:var(--lake) url(../assets/img/hero.webp) 50% 30%/cover;min-height:min(100vh,1100px)!important}
 html:not(.cine) li.shot:nth-child(7n+1){background:var(--pink) var(--we) 50% 0/var(--se)}html:not(.cine) li.shot:nth-child(7n+2){background:var(--pist) var(--wb) 50% 0/var(--sb)}html:not(.cine) li.shot:nth-child(7n+3){background:var(--cherry) var(--wc) 50% 0/var(--sc)}html:not(.cine) li.shot:nth-child(7n+4){background:var(--butter) var(--wd) 50% 0/var(--sd)}html:not(.cine) li.shot:nth-child(7n+5){background:var(--teal) var(--wf) 50% 0/var(--sf)}html:not(.cine) li.shot:nth-child(7n+6){background:var(--coral) var(--wg) 50% 0/var(--sg)}html:not(.cine) li.shot:nth-child(7n){background:var(--lake) var(--wa) 50% 0/var(--sa)}
 html:not(.cine) .card,.a11y-contrast .card{display:flex;flex-direction:column;align-self:center;margin:0;width:min(520px,calc(100vw - 40px))}html:not(.cine) .card .flat,.a11y-contrast .card .flat{display:block;order:-1;width:70%;max-height:300px;object-fit:contain;height:auto;margin:-60px auto 14px;filter:drop-shadow(0 14px 10px rgba(30,8,4,.35))}
 .a11y-contrast .stage{display:none!important}.a11y-contrast .shot{min-height:0!important}.a11y-contrast .shot>*{position:relative!important;bottom:auto!important}.a11y-contrast .card{background:#000;color:#fff;border:2px solid #fff;filter:none}.a11y-contrast .card h3{position:static!important}.a11y-contrast .say{text-shadow:none}
@@ -199,3 +199,5 @@ html:not(.cine) .card,.a11y-contrast .card{display:flex;flex-direction:column;al
 @media(min-width:861px){.s0 .say{padding-inline-end:max(5vw,96px)}}
 /* light page on short phones: the heading stays below the cakes, never on them */
 @media(max-width:860px) and (max-height:830px){html:not(.cine) .s0 .say p:not(.acts){display:none}html:not(.cine) .s0 .say h1{font-size:1.5rem;line-height:1.15}html:not(.cine) .s0 .say{gap:10px}}
+/* light page: nothing stretches with the window, Google opens it in a window thousands of pixels tall */
+html:not(.cine) .s8 .say{margin:min(8vh,70px) 0 min(10vh,90px)}html:not(.cine) .sewbox,html:not(.cine) .howpin{min-height:min(100svh,1100px)}

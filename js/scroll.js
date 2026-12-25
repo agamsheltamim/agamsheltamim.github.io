@@ -24,7 +24,7 @@
     }
     ctx = gsap.context(function () {
       /* הסיסמה נרקמת באיקסים, תפר אחר תפר */
-      if (ST) { var g = { p: .02 }; sp = .02; ST.redraw(sp); gsap.to(g, { p: 1, ease: 'none', onUpdate: function () { sp = g.p; ST.draw(sp); }, scrollTrigger: { trigger: '.sew', start: 'top top', end: function () { return '+=' + innerHeight * 1.7; }, pin: true, scrub: .25 } }); }
+      if (ST) { var g = { p: .02 }; sp = .02; ST.redraw(sp); gsap.to(g, { p: 1, ease: 'none', onUpdate: function () { sp = g.p; ST.draw(sp); }, scrollTrigger: { trigger: '.sew', start: 'top top', end: function () { return '+=' + Math.min(innerHeight, 1600) * 1.7; }, pin: true, scrub: .25 } }); }
 
       /* 3. התמונה של אולי נגלית דרך תחרה, ואז המצלמה נכנסת פנימה */
       var fig = $('.oli figure'), fi = $('img', fig), m = { k: 0 };
@@ -47,7 +47,7 @@
       };
       gsap.ticker.add(bitF); bitsOn = bitF;
       function bitF(t, dt) { if (!bits.length) return; var k = Math.min(dt, 40) / 16.7; bx.clearRect(0, 0, px, px); bx.fillStyle = '#fff'; bits = bits.filter(function (b) { b.w += .42 * k; b.x += b.u * k; b.y += b.w * k; b.a += .12 * k; b.l -= .012 * k; if (b.l <= 0 || b.y > px) return false; bx.globalAlpha = Math.min(1, b.l * 2); bx.beginPath(); bx.ellipse(b.x, b.y, b.s, b.s * Math.abs(Math.cos(b.a)) + .6, b.a, 0, 7); bx.fill(); return true; }); if (!bits.length) bx.clearRect(0, 0, px, px); }
-      gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: function () { return '+=' + innerHeight * 2.4; }, pin: true, scrub: .25 } })
+      gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: function () { return '+=' + Math.min(innerHeight, 1600) * 2.4; }, pin: true, scrub: .25 } })
         .to(c, { v: 1, duration: 1, ease: 'none', onUpdate: paint }, 0)
         .fromTo(cv, { rotation: -70 }, { rotation: 50, duration: 1.2, ease: 'none' }, 0)
         .fromTo(cake, { yPercent: -190, rotation: -26, scale: 1.5, autoAlpha: 0 }, { yPercent: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: .16, ease: 'power2.in' }, .95)
