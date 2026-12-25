@@ -1,0 +1,18 @@
+/* עמודי מידע – אותה שפה כמו עמוד הבית */
+@font-face{font-family:"Bona Nova";src:url("../assets/fonts/bona-nova-700-hebrew.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Bona Nova";src:url("../assets/fonts/bona-nova-700-latin.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+html:not(.a11y-contrast){--font-display:"Bona Nova",David,serif;--cream:#fff;--choc:#2B120C;--ink:#2B120C;--ink-soft:#4d2c23;--line:rgba(43,18,12,.2)}
+html:not(.a11y-contrast) body{background:#fff}
+h1,h2,.brand-name,.footer-brand strong{font-weight:700!important;letter-spacing:-.015em}
+.brand-name{font-size:1.65rem}.brand-name small{display:none}.brand img{box-shadow:none}
+html:not(.a11y-contrast) :is(.site-header,.site-header.solid,.nav){background:#fff;backdrop-filter:none;box-shadow:none}
+html:not(.a11y-contrast) .site-header :is(.brand,.brand-name,.nav-link){color:#2B120C!important}
+html:not(.a11y-contrast) .menu-toggle:not([aria-expanded=true]) span,html:not(.a11y-contrast) .menu-toggle span::before,html:not(.a11y-contrast) .menu-toggle span::after{background:#2B120C}
+.menu-toggle{border:0!important;background:none!important;box-shadow:none!important}
+.btn.btn-primary{background:#2B120C;color:#fff;border:0;border-radius:27px;box-shadow:none}
+html:not(.a11y-contrast) .page-hero{background:#2256C7;color:#fff;border:0;padding-bottom:64px}
+html:not(.a11y-contrast) .page-hero :is(h1,p,a,span){color:#fff}.page-hero h1{font-size:clamp(2.7rem,6.2vw,5rem);margin-top:14px}
+.prose{padding-top:64px}.prose h2{font-size:2.2rem}
+html:not(.a11y-contrast) .prose .box{background:#FBD9E2;border:0;border-radius:6px;box-shadow:none}
+html:not(.a11y-contrast) .site-footer{background:#2256C7;color:#fff}.site-footer::before{display:none}
+html:not(.a11y-contrast) .site-footer :is(h2,a,strong){color:#fff}.site-footer h2{font-size:1.6rem}

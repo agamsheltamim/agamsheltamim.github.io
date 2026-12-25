@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://agamsheltamim.github.io/sitemap.xml
